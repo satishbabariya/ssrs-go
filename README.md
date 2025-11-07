@@ -1,0 +1,194 @@
+# SSRS Go SDK
+
+A lightweight Go client for the SQL Server Reporting Services (SSRS) REST API. It provides helpers for common catalog, report, folder, and subscription operations so you can automate report server management scenarios.
+
+> The SSRS REST endpoints are documented by Microsoft in the SSRS REST API reference.<sup>[1](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/)</sup>
+
+## Features
+
+- **Comprehensive Catalog Operations** - Browse, create, update, and delete catalog items including folders, reports, datasets, and resources
+- **Report Management** - Get metadata, manage parameters, and download report definitions (RDL files)
+- **Subscription Management** - Create and manage timed and data-driven subscriptions
+- **Data Source & Dataset Operations** - Full CRUD operations for data sources and datasets
+- **Cache Refresh Plans** - Manage cache refresh plans for reports
+- **KPI Support** - Create and manage Key Performance Indicators
+- **Resource Management** - Upload and manage resource files (images, documents, etc.)
+- **Multiple Authentication Methods**:
+  - Basic authentication (username/password)
+  - Bearer token authentication
+  - NTLM authentication (Windows-integrated)
+  - Forms authentication with automatic session management
+- **OData-compliant** - Follows Microsoft's OData conventions for REST APIs
+
+## Installation
+
+```bash
+go get github.com/satishbabariya/ssrs-go/ssrs
+```
+
+## Getting Started
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "github.com/satishbabariya/ssrs-go/ssrs"
+)
+
+func main() {
+    client, err := ssrs.NewClient("https://my-report-server", ssrs.WithBasicAuth("username", "password"))
+    if err != nil {
+        log.Fatalf("create client: %v", err)
+    }
+
+    items, err := client.CatalogItems.List(context.Background(), ssrs.CatalogItemsListOptions{Path: "/"})
+    if err != nil {
+        log.Fatalf("list catalog items: %v", err)
+    }
+
+    for _, item := range items {
+        log.Printf("%s (%s)", item.Path, item.Type)
+    }
+}
+```
+
+## Authentication
+
+The SDK supports multiple authentication methods:
+
+### Basic Authentication
+```go
+client, err := ssrs.NewClient(
+    "https://my-report-server",
+    ssrs.WithBasicAuth("username", "password"),
+)
+```
+
+### Bearer Token
+```go
+client, err := ssrs.NewClient(
+    "https://my-report-server",
+    ssrs.WithBearerToken("<token>"),
+)
+```
+
+### NTLM (Windows-Integrated)
+```go
+// Basic NTLM authentication
+client, err := ssrs.NewClient(
+    "https://my-report-server",
+    ssrs.WithNTLMAuth("username", "password", "DOMAIN"),
+)
+
+// NTLM with custom transport (for proxy, TLS config, etc.)
+transport := &http.Transport{
+    TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+}
+client, err := ssrs.NewClient(
+    "https://my-report-server",
+    ssrs.WithNTLMAuthAndTransport("username", "password", "DOMAIN", transport),
+)
+```
+
+The SDK uses [Azure/go-ntlmssp](https://github.com/Azure/go-ntlmssp) to handle the NTLM handshake automatically.
+
+### Forms Authentication
+```go
+client, err := ssrs.NewClient(
+    "https://my-report-server",
+    ssrs.WithFormsAuth("username", "password"),
+)
+```
+
+You can also implement the `authenticator` interface for custom authentication flows.
+
+## Available Services
+
+The SDK provides the following service clients:
+
+### Core Services
+- `CatalogItems` - Browse and manage catalog hierarchy
+- `Reports` - Report metadata, parameters, and content
+- `Folders` - Folder-specific operations
+- `Subscriptions` - Subscription management (Create, Update, Execute, Enable/Disable)
+- `DataSources` - Data source CRUD operations + Connection testing
+- `Datasets` - Dataset operations
+- `CacheRefreshPlans` - Cache refresh plan management
+- `KPIs` - Key Performance Indicator operations
+- `LinkedReports` - Linked report management
+- `Resources` - Resource file management
+
+### Enterprise Services 🏢
+- `Policies` - Security and role-based access control (RBAC)
+- `AllowedActions` - Permission checking and validation
+- `Extensions` - Discover available rendering formats and delivery methods
+
+## Examples
+
+See the [examples](./examples) directory for comprehensive examples covering:
+
+- Basic catalog operations
+- Data source management
+- Subscription management
+- Report operations (parameters, content download)
+- NTLM authentication
+- Forms authentication
+
+## Development
+
+```bash
+# Run tests
+go test ./...
+
+# Format code
+gofmt -w .
+
+# Run linter (optional)
+golangci-lint run
+```
+
+## API Coverage
+
+This SDK currently implements **13 SSRS REST API resources** (~52% coverage of the full API), including critical enterprise features. See the [API Coverage Analysis](./API_COVERAGE_ANALYSIS.md) for a detailed comparison with the official SSRS REST API.
+
+### Implemented Resources ✅
+**Core Services (10):**
+- CatalogItems, Reports, Folders, Subscriptions
+- DataSources, Datasets, CacheRefreshPlans
+- KPIs, LinkedReports, Resources
+
+**Enterprise Services (3):** 🏢
+- **Policies** - Security & RBAC
+- **AllowedActions** - Permission checking
+- **Extensions** - Format discovery
+
+### Planned Resources 🔜
+- History Snapshots (versioning)
+- PowerBIReports, Me
+- Report Execution (render to formats)
+
+See the [Roadmap](./ROADMAP.md) for detailed implementation plans and [Enterprise Features](./ENTERPRISE_FEATURES.md) for enterprise usage.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+High-impact contributions needed:
+- **Report Execution** - Render reports to various formats
+- **History Snapshots** - Report versioning
+- **PowerBIReports** - Power BI integration
+- **Me Service** - User-specific operations
+
+See [ROADMAP.md](./ROADMAP.md) for more details and [ENTERPRISE_FEATURES.md](./ENTERPRISE_FEATURES.md) for enterprise capabilities.
+
+## License
+
+MIT
+
+---
+
+1. Microsoft Learn. *Using the SQL Server Reporting Services REST APIs*. https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/
+

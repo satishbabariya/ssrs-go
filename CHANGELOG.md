@@ -1,0 +1,90 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [1.1.0] - 2025-11-07
+
+### Added - Enterprise Features 🏢
+
+#### Security & Permissions Management
+- **Policies Service** - Complete RBAC implementation
+  - Get/Set item policies
+  - Inherit parent policies
+  - Grant/Revoke access convenience methods
+  - Get effective policies
+- **AllowedActions Service** - Permission checking
+  - Get all allowed actions for current user
+  - Convenience methods: CanRead, CanUpdate, CanDelete, CanManageSecurity
+  - Permission validation helpers
+
+#### Format Discovery
+- **Extensions Service** - Discover available formats
+  - List rendering extensions (PDF, Excel, Word, etc.)
+  - List delivery extensions (Email, FileShare, etc.)
+  - List data processing extensions
+  - Check format/method availability
+
+#### Enhanced Operations
+- **DataSources** - Connection testing and credential management
+  - TestConnection method for validation
+  - SetCredentials for secure credential management
+- **Subscriptions** - Advanced management
+  - Update existing subscriptions
+  - Execute subscription immediately
+  - Enable/Disable subscriptions
+
+#### Documentation & Examples
+- ENTERPRISE_FEATURES.md - Comprehensive enterprise guide
+- Enterprise example demonstrating all new features
+- Updated API coverage analysis (52% coverage)
+
+### Changed
+- Enhanced error handling for enterprise scenarios
+- Improved documentation with enterprise use cases
+- Updated roadmap to reflect completed features
+
+## [1.0.0] - 2025-11-07
+
+### Added
+- Initial release of SSRS Go SDK
+- Core client with configurable options
+- Support for multiple authentication methods:
+  - Basic authentication
+  - Bearer token authentication
+  - NTLM authentication (Windows-integrated) using [Azure/go-ntlmssp](https://github.com/Azure/go-ntlmssp)
+    - `WithNTLMAuth` for standard NTLM authentication
+    - `WithNTLMAuthAndTransport` for custom transport configuration (proxy, TLS, etc.)
+  - Forms authentication with automatic session management
+- Comprehensive service implementations:
+  - CatalogItems - Browse and manage catalog hierarchy
+  - Reports - Get metadata, manage parameters, download definitions
+  - Folders - Folder-specific operations
+  - Subscriptions - Create and manage report subscriptions
+  - DataSources - Manage data source connections
+  - Datasets - Dataset operations
+  - CacheRefreshPlans - Cache refresh plan management
+  - KPIs - Key Performance Indicator operations
+  - LinkedReports - Linked report management
+  - Resources - Resource file management
+- OData-compliant API interactions
+- Comprehensive examples for all major features
+- Unit tests with HTTP mocking
+- Full documentation and README
+
+### API Coverage
+- Implements 10 core SSRS REST API resources (~40% of full API)
+- See [API_COVERAGE_ANALYSIS.md](./API_COVERAGE_ANALYSIS.md) for detailed comparison
+- See [ROADMAP.md](./ROADMAP.md) for planned features
+
+### Dependencies
+- github.com/Azure/go-ntlmssp v0.0.0-20221128193559-754e69321358
+- golang.org/x/crypto v0.43.0
+
+### Documentation
+- README.md - Main documentation
+- API_COVERAGE_ANALYSIS.md - Comparison with official SSRS REST API
+- ROADMAP.md - Development roadmap and planned features
+- NTLM_IMPLEMENTATION.md - Detailed NTLM authentication guide
+- QUICK_REFERENCE.md - Quick reference for common operations
+- Examples with README files
+
