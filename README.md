@@ -105,6 +105,36 @@ client, err := ssrs.NewClient(
 
 You can also implement the `authenticator` interface for custom authentication flows.
 
+## Quick Examples
+
+### Managing Custom Properties
+```go
+// Set a custom property on a catalog item
+err := client.Properties.SetProperty(ctx, itemID, "Department", "Sales")
+
+// Get all properties
+properties, err := client.Properties.ListProperties(ctx, itemID)
+
+// Set multiple properties at once
+props := map[string]string{
+    "Owner": "John Doe",
+    "Department": "Sales",
+    "CostCenter": "CC-123",
+}
+err := client.Properties.SetProperties(ctx, itemID, props)
+```
+
+### Rendering Reports
+```go
+// Render a report to PDF
+pdfData, err := client.Reports.Render(ctx, reportPath, ssrs.RenderOptions{
+    Format: "PDF",
+})
+
+// Save to file
+os.WriteFile("report.pdf", pdfData, 0644)
+```
+
 ## Available Services
 
 The SDK provides the following service clients:
@@ -120,6 +150,7 @@ The SDK provides the following service clients:
 - `KPIs` - Key Performance Indicator operations
 - `LinkedReports` - Linked report management
 - `Resources` - Resource file management
+- `Properties` - Custom properties management for catalog items
 
 ### Enterprise Services 🏢
 - `Policies` - Security and role-based access control (RBAC)
@@ -152,14 +183,14 @@ golangci-lint run
 
 ## API Coverage
 
-This SDK implements **~100% of the SSRS REST API** with **23 service implementations** covering all major endpoints from the [official SSRS REST API documentation](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/).
+This SDK implements **~100% of the SSRS REST API** with **24 service implementations** covering all major endpoints from the [official SSRS REST API documentation](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/).
 
 ### Implemented Resources ✅
 
-**Core Services (10):**
+**Core Services (11):**
 - CatalogItems, Reports (with Render!), Folders, Subscriptions
 - DataSources (with TestConnection), Datasets, CacheRefreshPlans
-- KPIs, LinkedReports, Resources
+- KPIs, LinkedReports, Resources, Properties
 
 **Enterprise Services (3):** 🏢
 - **Policies** - Security & RBAC
@@ -179,8 +210,9 @@ This SDK implements **~100% of the SSRS REST API** with **23 service implementat
 - **MobileReports** - Mobile reports (legacy)
 - **ExcelWorkbooks** - Excel workbooks
 
-**Advanced Features (1):**
+**Advanced Features (2):**
 - **DataModel** - Data model parameters & roles (row-level security)
+- **Properties** - Custom properties on catalog items
 
 **System & Administration (2):**
 - **System** - System info & properties
@@ -210,12 +242,13 @@ See [Enterprise Features](./ENTERPRISE_FEATURES.md) for enterprise usage and [Fe
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-The SDK now has **100% API coverage**. Future contributions could focus on:
+The SDK now has **100% API coverage** with **24 service implementations**. Future contributions could focus on:
 - Additional unit tests
 - Performance optimizations
 - More examples
 - Integration tests
 - CLI tool
+- Enhanced documentation
 
 See [FEATURE_MATRIX.md](./FEATURE_MATRIX.md) for complete feature details.
 

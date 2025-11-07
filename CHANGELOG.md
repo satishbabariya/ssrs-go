@@ -2,11 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2.0.0] - 2025-11-07
+## [1.2.1] - 2025-11-07
+
+### Added
+- **Properties Service** - Custom properties management for catalog items
+  - List all properties for a catalog item
+  - Get specific property value
+  - Set/update individual properties
+  - Set multiple properties at once
+  - Delete properties
+
+### Changed
+- Updated README with Properties service documentation
+- Added quick examples for Properties and Report rendering
+- Updated API coverage count from 23 to 24 service implementations
+- Updated go.mod to use Go 1.23
+
+## [1.2.0] - 2025-11-07
 
 ### 🎉 Complete API Coverage - 100% Implementation
 
 This release achieves **~100% coverage** of the SQL Server Reporting Services REST API with **23 service implementations**.
+
+**Note:** Despite the comprehensive additions, this is a minor version bump (1.2.0) to maintain backward compatibility. All existing v1.x code continues to work without changes.
 
 ### Added - Complete API Coverage
 

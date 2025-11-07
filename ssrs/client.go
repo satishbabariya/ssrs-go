@@ -56,7 +56,8 @@ type Client struct {
 	ExcelWorkbooks *ExcelWorkbooksService
 
 	// Advanced Features
-	DataModel *DataModelService
+	DataModel  *DataModelService
+	Properties *PropertiesService
 
 	// System & Administration
 	System  *SystemService
@@ -121,6 +122,7 @@ func NewClient(baseURL string, opts ...ClientOption) (*Client, error) {
 
 	// Initialize advanced features
 	c.DataModel = &DataModelService{client: c}
+	c.Properties = &PropertiesService{client: c}
 
 	// Initialize system & administration
 	c.System = &SystemService{client: c}
