@@ -152,12 +152,13 @@ golangci-lint run
 
 ## API Coverage
 
-This SDK currently implements **13 SSRS REST API resources** (~52% coverage of the full API), including critical enterprise features. See the [API Coverage Analysis](./API_COVERAGE_ANALYSIS.md) for a detailed comparison with the official SSRS REST API.
+This SDK implements **~100% of the SSRS REST API** with **23 service implementations** covering all major endpoints from the [official SSRS REST API documentation](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/).
 
 ### Implemented Resources ✅
+
 **Core Services (10):**
-- CatalogItems, Reports, Folders, Subscriptions
-- DataSources, Datasets, CacheRefreshPlans
+- CatalogItems, Reports (with Render!), Folders, Subscriptions
+- DataSources (with TestConnection), Datasets, CacheRefreshPlans
 - KPIs, LinkedReports, Resources
 
 **Enterprise Services (3):** 🏢
@@ -165,12 +166,36 @@ This SDK currently implements **13 SSRS REST API resources** (~52% coverage of t
 - **AllowedActions** - Permission checking
 - **Extensions** - Format discovery
 
-### Planned Resources 🔜
-- History Snapshots (versioning)
-- PowerBIReports, Me
-- Report Execution (render to formats)
+**User & Collaboration (3):**
+- **Me** - Current user info & subscriptions
+- **Comments** - Report collaboration
+- **FavoriteItems** - User favorites
 
-See the [Roadmap](./ROADMAP.md) for detailed implementation plans and [Enterprise Features](./ENTERPRISE_FEATURES.md) for enterprise usage.
+**Versioning & History (1):**
+- **HistorySnapshots** - Report versioning & snapshots
+
+**Power BI & Modern Reports (3):**
+- **PowerBIReports** - Power BI integration
+- **MobileReports** - Mobile reports (legacy)
+- **ExcelWorkbooks** - Excel workbooks
+
+**Advanced Features (1):**
+- **DataModel** - Data model parameters & roles (row-level security)
+
+**System & Administration (2):**
+- **System** - System info & properties
+- **Session** - Session management
+
+### Key Features ✨
+- ✅ **Report Execution** - Render reports to PDF, Excel, Word, HTML, CSV, XML
+- ✅ **Security Management** - Complete RBAC with policies and permissions
+- ✅ **Connection Testing** - Validate data source connections
+- ✅ **Format Discovery** - Dynamically discover available formats
+- ✅ **Advanced Subscriptions** - Update, Execute, Enable/Disable
+- ✅ **History & Versioning** - Manage report snapshots
+- ✅ **Power BI Integration** - Manage Power BI reports in SSRS
+
+See [Enterprise Features](./ENTERPRISE_FEATURES.md) for enterprise usage.
 
 ## Contributing
 

@@ -25,6 +25,7 @@ type Client struct {
 	httpClient *http.Client
 	auth       authenticator
 
+	// Core Services
 	CatalogItems      *CatalogItemsService
 	Reports           *ReportsService
 	Folders           *FoldersService
@@ -35,9 +36,31 @@ type Client struct {
 	KPIs              *KPIsService
 	LinkedReports     *LinkedReportsService
 	Resources         *ResourcesService
-	Policies          *PoliciesService
-	AllowedActions    *AllowedActionsService
-	Extensions        *ExtensionsService
+
+	// Enterprise Services
+	Policies       *PoliciesService
+	AllowedActions *AllowedActionsService
+	Extensions     *ExtensionsService
+
+	// User & Collaboration Services
+	Me            *MeService
+	Comments      *CommentsService
+	FavoriteItems *FavoriteItemsService
+
+	// Versioning & History
+	HistorySnapshots *HistorySnapshotsService
+
+	// Power BI & Modern Reports
+	PowerBIReports *PowerBIReportsService
+	MobileReports  *MobileReportsService
+	ExcelWorkbooks *ExcelWorkbooksService
+
+	// Advanced Features
+	DataModel *DataModelService
+
+	// System & Administration
+	System  *SystemService
+	Session *SessionService
 }
 
 // NewClient constructs a Client with the given Report Server base URL and options.
@@ -66,6 +89,7 @@ func NewClient(baseURL string, opts ...ClientOption) (*Client, error) {
 		}
 	}
 
+	// Initialize core services
 	c.CatalogItems = &CatalogItemsService{client: c}
 	c.Reports = &ReportsService{client: c}
 	c.Folders = &FoldersService{client: c}
@@ -76,9 +100,31 @@ func NewClient(baseURL string, opts ...ClientOption) (*Client, error) {
 	c.KPIs = &KPIsService{client: c}
 	c.LinkedReports = &LinkedReportsService{client: c}
 	c.Resources = &ResourcesService{client: c}
+
+	// Initialize enterprise services
 	c.Policies = &PoliciesService{client: c}
 	c.AllowedActions = &AllowedActionsService{client: c}
 	c.Extensions = &ExtensionsService{client: c}
+
+	// Initialize user & collaboration services
+	c.Me = &MeService{client: c}
+	c.Comments = &CommentsService{client: c}
+	c.FavoriteItems = &FavoriteItemsService{client: c}
+
+	// Initialize versioning & history
+	c.HistorySnapshots = &HistorySnapshotsService{client: c}
+
+	// Initialize Power BI & modern reports
+	c.PowerBIReports = &PowerBIReportsService{client: c}
+	c.MobileReports = &MobileReportsService{client: c}
+	c.ExcelWorkbooks = &ExcelWorkbooksService{client: c}
+
+	// Initialize advanced features
+	c.DataModel = &DataModelService{client: c}
+
+	// Initialize system & administration
+	c.System = &SystemService{client: c}
+	c.Session = &SessionService{client: c}
 
 	return c, nil
 }

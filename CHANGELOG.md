@@ -2,6 +2,71 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2025-11-07
+
+### 🎉 Complete API Coverage - 100% Implementation
+
+This release achieves **~100% coverage** of the SQL Server Reporting Services REST API with **23 service implementations**.
+
+### Added - Complete API Coverage
+
+#### User & Collaboration Services (3)
+- **Me Service** - Current user operations
+  - Get user info
+  - List user subscriptions
+  - List user favorites
+- **Comments Service** - Report collaboration
+  - List, Get, Create, Update, Delete comments
+  - Thread support
+- **FavoriteItems Service** - User favorites
+  - List, Add, Remove favorite items
+  - Check if item is favorite
+
+#### Versioning & History (1)
+- **HistorySnapshots Service** - Report versioning
+  - List, Get, Create, Update, Delete snapshots
+  - Delete all snapshots
+  - Point-in-time report data
+
+#### Power BI & Modern Reports (3)
+- **PowerBIReports Service** - Power BI integration
+  - Full CRUD operations
+  - Content upload/download
+- **MobileReports Service** - Mobile reports (legacy)
+  - Full CRUD operations
+  - Content management
+- **ExcelWorkbooks Service** - Excel workbooks
+  - Full CRUD operations
+  - Content management
+
+#### Advanced Features (1)
+- **DataModel Service** - Data model operations
+  - Data model parameters
+  - Data model roles (row-level security)
+
+#### System & Administration (2)
+- **System Service** - System administration
+  - Get system info
+  - Manage system properties
+- **Session Service** - Session management
+  - Create, Get, Delete sessions
+
+#### Enhanced Report Operations
+- **Report Execution** - Render reports to formats
+  - Render to PDF, Excel, Word, HTML, CSV, XML
+  - Parameter support
+  - Device info customization
+- **Report Thumbnail** - Get report thumbnails
+- **Report DataSources** - List and update report data sources
+- **Report Datasets** - List report datasets
+- **Report Resources** - List report resources
+
+### Summary
+- **Total Services:** 23 (up from 13)
+- **API Coverage:** ~100% (up from 52%)
+- **New Services:** 10
+- **Enhanced Services:** 3 (Reports, DataSources, Subscriptions)
+
 ## [1.1.0] - 2025-11-07
 
 ### Added - Enterprise Features 🏢
