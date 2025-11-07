@@ -1,8 +1,6 @@
 # SSRS Go SDK
 
-**🎉 100% API Coverage** - The most comprehensive Go client for SQL Server Reporting Services (SSRS) REST API.
-
-Complete implementation of **all 23 major SSRS REST API services** with enterprise-grade features including security management, report execution, format discovery, and more.
+The most comprehensive Go client for SQL Server Reporting Services (SSRS) REST API.
 
 > Based on the official [SQL Server Reporting Services REST API](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/) documentation.<sup>[1](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/)</sup>
 
