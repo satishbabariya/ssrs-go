@@ -1,8 +1,10 @@
 # SSRS Go SDK
 
-A lightweight Go client for the SQL Server Reporting Services (SSRS) REST API. It provides helpers for common catalog, report, folder, and subscription operations so you can automate report server management scenarios.
+**🎉 100% API Coverage** - The most comprehensive Go client for SQL Server Reporting Services (SSRS) REST API.
 
-> The SSRS REST endpoints are documented by Microsoft in the SSRS REST API reference.<sup>[1](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/)</sup>
+Complete implementation of **all 23 major SSRS REST API services** with enterprise-grade features including security management, report execution, format discovery, and more.
+
+> Based on the official [SQL Server Reporting Services REST API](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/) documentation.<sup>[1](https://learn.microsoft.com/en-us/rest/api/sql-server-reporting/)</sup>
 
 ## Features
 
@@ -195,19 +197,29 @@ This SDK implements **~100% of the SSRS REST API** with **23 service implementat
 - ✅ **History & Versioning** - Manage report snapshots
 - ✅ **Power BI Integration** - Manage Power BI reports in SSRS
 
-See [Enterprise Features](./ENTERPRISE_FEATURES.md) for enterprise usage.
+See [Enterprise Features](./ENTERPRISE_FEATURES.md) for enterprise usage and [Feature Matrix](./FEATURE_MATRIX.md) for complete feature breakdown.
+
+## Documentation
+
+- **[README.md](./README.md)** - Main documentation (you are here)
+- **[COMPLETE_API_COVERAGE.md](./COMPLETE_API_COVERAGE.md)** - 100% coverage guide
+- **[FEATURE_MATRIX.md](./FEATURE_MATRIX.md)** - Complete feature breakdown
+- **[ENTERPRISE_FEATURES.md](./ENTERPRISE_FEATURES.md)** - Enterprise usage guide
+- **[CHANGELOG.md](./CHANGELOG.md)** - Version history
+- **[examples/](./examples/)** - 7 working examples
 
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-High-impact contributions needed:
-- **Report Execution** - Render reports to various formats
-- **History Snapshots** - Report versioning
-- **PowerBIReports** - Power BI integration
-- **Me Service** - User-specific operations
+The SDK now has **100% API coverage**. Future contributions could focus on:
+- Additional unit tests
+- Performance optimizations
+- More examples
+- Integration tests
+- CLI tool
 
-See [ROADMAP.md](./ROADMAP.md) for more details and [ENTERPRISE_FEATURES.md](./ENTERPRISE_FEATURES.md) for enterprise capabilities.
+See [FEATURE_MATRIX.md](./FEATURE_MATRIX.md) for complete feature details.
 
 ## License
 
